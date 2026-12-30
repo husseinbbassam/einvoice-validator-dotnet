@@ -47,6 +47,14 @@ public class RuleTests
     }
 
     [Fact]
+    public void Every_rule_is_in_the_coverage_table_with_its_current_title()
+    {
+        var table = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "rule-coverage.md"));
+        Assert.All(EInvoiceValidator.Rules, r =>
+            Assert.Contains($"| {r.Id} | {r.Severity.ToString().ToLowerInvariant()} | {r.Title} |", table));
+    }
+
+    [Fact]
     public void Rule_ids_are_unique() =>
         Assert.Equal(EInvoiceValidator.Rules.Count, EInvoiceValidator.Rules.Select(r => r.Id).Distinct().Count());
 
