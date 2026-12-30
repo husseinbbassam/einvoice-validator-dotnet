@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EInvoiceExplainer.Cli/EInvoiceExplainer.Cli.csproj" />
+    <Project Path="src/EInvoiceExplainer/EInvoiceExplainer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EInvoiceExplainer.Tests/EInvoiceExplainer.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/CompareWithOfficial/CompareWithOfficial.csproj" />
+  </Folder>
+</Solution>
