@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Development only. The library and the CLI have no dependencies. -->
+    <PackageReference Include="XPath2" Version="1.1.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/EInvoiceExplainer/EInvoiceExplainer.csproj" />
+    <Compile Include="../../tests/EInvoiceExplainer.Tests/RuleCases.cs" LinkBase="Shared" />
+    <Compile Include="../../tests/EInvoiceExplainer.Tests/TestInvoices.cs" LinkBase="Shared" />
+  </ItemGroup>
+
+</Project>
