@@ -9,6 +9,7 @@ namespace EInvoiceExplainer.Xml;
 internal sealed class VatSums
 {
     private readonly Lazy<Dictionary<(string Category, decimal? Rate), Sum>> _sums;
+    private readonly HashSet<string> _unreadableRates = [];
 
     public VatSums(UblDocument document) => _sums = new(() => Calculate(document));
 
@@ -17,7 +18,11 @@ internal sealed class VatSums
 
     /// <summary>Sum for a category at one rate, or at any rate when <paramref name="rate"/> is null.</summary>
     public Sum For(string category, decimal? rate = null) =>
-        _sums.Value.TryGetValue((category, rate), out var sum) ? sum : new Sum(0, 0, true);
+        _sums.Value.TryGetValue((category, rate), out var sum) ? sum with { IsComplete = sum.IsComplete && !HasBadRate(category, rate) }
+            : new Sum(0, 0, !HasBadRate(category, rate));
+
+    /// <summary>With an unreadable rate somewhere in the category, no sum for a specific rate can be trusted.</summary>
+    private bool HasBadRate(string category, decimal? rate) => rate is not null && _unreadableRates.Contains(category);
 
     /// <summary>The VAT category code of a tax category element, or an empty string when it is not about VAT.</summary>
     public static string CategoryOf(XElement? taxCategory) => IsVat(taxCategory) ? taxCategory!.TextAt("cbc:ID") : "";
@@ -26,7 +31,7 @@ internal sealed class VatSums
     public static bool IsVat(XElement? element) =>
         string.Equals(element?.TextAt("cac:TaxScheme/cbc:ID"), "VAT", StringComparison.OrdinalIgnoreCase);
 
-    private static Dictionary<(string, decimal?), Sum> Calculate(UblDocument document)
+    private Dictionary<(string, decimal?), Sum> Calculate(UblDocument document)
     {
         var sums = new Dictionary<(string, decimal?), Sum>();
 
@@ -41,12 +46,16 @@ internal sealed class VatSums
 
         void Add(IEnumerable<XElement> taxCategories, decimal? amount)
         {
-            if (taxCategories.FirstOrDefault(IsVat) is not { } taxCategory)
+            // A missing tax scheme has its own rule (BR-32, BR-37, BR-CO-04). Counting the amount anyway avoids
+            // a second, misleading message about the sums.
+            if (taxCategories.FirstOrDefault() is not { } taxCategory)
                 return;
-            var category = CategoryOf(taxCategory);
+            var category = taxCategory.TextAt("cbc:ID");
             AddTo((category, null), amount);
             if (taxCategory.NumberAt("cbc:Percent") is { } rate)
                 AddTo((category, rate), amount);
+            else if (taxCategory.Has("cbc:Percent"))
+                _unreadableRates.Add(category);
         }
 
         void AddTo((string, decimal?) key, decimal? amount)

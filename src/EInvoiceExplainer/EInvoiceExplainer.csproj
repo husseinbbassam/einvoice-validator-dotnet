@@ -10,6 +10,7 @@
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="/" Visible="false" />
     <InternalsVisibleTo Include="EInvoiceExplainer.Tests" />
+    <InternalsVisibleTo Include="CompareWithOfficial" />
   </ItemGroup>
 
 </Project>

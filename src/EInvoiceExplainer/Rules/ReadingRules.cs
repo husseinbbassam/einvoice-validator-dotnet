@@ -12,26 +12,21 @@ internal static class ReadingRules
     [
         "Amount", "BaseAmount", "PriceAmount", "TaxAmount", "TaxableAmount", "LineExtensionAmount", "TaxExclusiveAmount",
         "TaxInclusiveAmount", "AllowanceTotalAmount", "ChargeTotalAmount", "PrepaidAmount", "PayableRoundingAmount",
-        "PayableAmount", "InvoicedQuantity", "CreditedQuantity", "BaseQuantity",
+        "PayableAmount", "InvoicedQuantity", "CreditedQuantity", "BaseQuantity", "Percent", "MultiplierFactorNumeric",
     ];
 
     private static readonly HashSet<string> DateNames =
         ["IssueDate", "DueDate", "TaxPointDate", "StartDate", "EndDate", "ActualDeliveryDate", "PaymentDueDate"];
-
-    private const decimal MaxPercent = 1000m;
 
     public static IReadOnlyList<Rule> All { get; } =
     [
         new("EIV-NUM", RuleGroup.Reading, "Amounts, quantities and percentages are plain decimal numbers in a supported range", d =>
             from e in d.Root.Descendants()
             where e.Name.Namespace == Ubl.Cbc && !string.IsNullOrWhiteSpace(e.Value)
-            let isPercent = e.Name.LocalName is "Percent" or "MultiplierFactorNumeric"
-            where isPercent || NumberNames.Contains(e.Name.LocalName)
-            let number = Ubl.ParseNumber(e.Value)
-            where number is null || (isPercent && Math.Abs(number.Value) > MaxPercent)
+            where NumberNames.Contains(e.Name.LocalName) && Ubl.NumberIn(e) is null
             select new Problem(e,
                 $"{e.Name.LocalName} is {Text.Quote(e.Value)}, which is not a usable number. Rules that need this value were skipped.",
-                "Write digits with a dot as decimal separator and no thousands separator, currency sign or exponent, for example 1234.50.")),
+                "Write digits with a dot as decimal separator and no thousands separator, currency sign or exponent, for example 1234.50. Amounts up to 1,000,000,000,000,000 and percentages up to 1000 are supported.")),
 
         new("EIV-DATE", RuleGroup.Reading, "Dates are real calendar dates written as YYYY-MM-DD", d =>
             from e in d.Root.Descendants()

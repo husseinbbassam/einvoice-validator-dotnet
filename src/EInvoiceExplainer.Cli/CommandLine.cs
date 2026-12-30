@@ -65,7 +65,7 @@ internal static class CommandLine
             var options = Parse(args);
             var files = FindFiles(options.Paths);
             var validator = new EInvoiceValidator(options.Limits);
-            var results = files.Select(file => new CheckedFile(file, validator.ValidateFile(file))).ToList();
+            var results = files.Select(file => new CheckedFile(Display(file), validator.ValidateFile(file))).ToList();
 
             if (options.Json)
                 Report.WriteJson(output, results);
@@ -80,6 +80,9 @@ internal static class CommandLine
             return CouldNotRun;
         }
     }
+
+    /// <summary>Forward slashes everywhere, so reports look the same on Windows and Linux.</summary>
+    private static string Display(string path) => Path.DirectorySeparatorChar == '\\' ? path.Replace('\\', '/') : path;
 
     private static Options Parse(string[] args)
     {
