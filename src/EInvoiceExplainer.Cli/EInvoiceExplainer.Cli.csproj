@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>einvoice-explain</AssemblyName>
+    <RootNamespace>EInvoiceExplainer.Cli</RootNamespace>
+    <IsPackable>true</IsPackable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>einvoice-explain</ToolCommandName>
+    <PackageId>EInvoiceExplainer.Cli</PackageId>
+    <Description>Command-line tool that checks UBL 2.1 e-invoices against a documented subset of the EN 16931 business rules and explains each problem in plain language. Text or JSON output and CI-friendly exit codes.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../EInvoiceExplainer/EInvoiceExplainer.csproj" />
+    <None Include="../../README.md" Pack="true" PackagePath="/" Visible="false" />
+    <InternalsVisibleTo Include="EInvoiceExplainer.Tests" />
+  </ItemGroup>
+
+</Project>
