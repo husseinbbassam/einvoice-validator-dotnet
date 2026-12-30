@@ -1,8 +1,12 @@
-# EInvoiceExplainer
+# einvoice-validator-dotnet
+
+[![CI](https://github.com/husseinbbassam/einvoice-validator-dotnet/actions/workflows/ci.yml/badge.svg)](https://github.com/husseinbbassam/einvoice-validator-dotnet/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](https://github.com/husseinbbassam/einvoice-validator-dotnet/blob/main/LICENSE)
+[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg)](https://dotnet.microsoft.com/download/dotnet/10.0)
 
 Finds mistakes in EU e-invoices and explains them in plain language, using the numbers from your invoice.
 
-A .NET library and command-line tool for **UBL 2.1** invoices and credit notes. It checks [186 rules](docs/rule-coverage.md) of the European standard **EN 16931**: mandatory fields, totals and rounding, VAT and code lists.
+A free .NET library (`EInvoiceExplainer`) and command-line tool (`einvoice-explain`) for **UBL 2.1** invoices and credit notes. It checks [186 rules](https://github.com/husseinbbassam/einvoice-validator-dotnet/blob/main/docs/rule-coverage.md) of the European standard **EN 16931**: mandatory fields, totals and rounding, VAT and code lists.
 
 ```console
 $ einvoice-explain samples/invalid/wrong-totals.xml
@@ -22,13 +26,15 @@ samples/invalid/wrong-totals.xml: 3 error(s), 0 warning(s)
 - You create invoices in your own software and want to know *why* one is wrong, not only which rule failed.
 - You want a quick check in tests or CI, without Java or network access.
 
-If you need every official rule, or XRechnung or Peppol, use a validator that runs the official rule files. The [design notes](docs/design-notes.md#1-what-already-exists-and-what-this-project-adds) list some .NET options. The two work well together.
+If you need every official rule, or XRechnung or Peppol, use a validator that runs the official rule files. The [design notes](https://github.com/husseinbbassam/einvoice-validator-dotnet/blob/main/docs/design-notes.md#1-what-already-exists-and-what-this-project-adds) list some .NET options. The two work well together.
 
 ## Quick start
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). The packages are not on NuGet yet, so build them locally:
 
 ```sh
+git clone https://github.com/husseinbbassam/einvoice-validator-dotnet.git
+cd einvoice-validator-dotnet
 dotnet pack -c Release
 dotnet tool install --global EInvoiceExplainer.Cli --add-source ./artifacts --version 0.1.0
 einvoice-explain samples
@@ -81,7 +87,7 @@ Every rule has at least one test with a broken invoice and a broken credit note.
 - All 48 official example files are clean in both.
 - In 654 test invoices with one element removed, both agree every time on whether the invoice is clean.
 
-The individual messages differ in known cases, mostly because this library leaves out follow-up errors. See the [comparison](docs/comparison.md) for all numbers and its limits.
+The individual messages differ in known cases, mostly because this library leaves out follow-up errors. See the [comparison](https://github.com/husseinbbassam/einvoice-validator-dotnet/blob/main/docs/comparison.md) for all numbers and its limits.
 
 ## Limitations
 
@@ -91,13 +97,13 @@ The individual messages differ in known cases, mostly because this library leave
 - VAT categories L, M and B are recognised as codes, but their own rules are not checked.
 - Messages are in English only.
 
-See [rule-coverage.md](docs/rule-coverage.md) for the full table of what is and is not checked.
+See [rule-coverage.md](https://github.com/husseinbbassam/einvoice-validator-dotnet/blob/main/docs/rule-coverage.md) for the full table of what is and is not checked.
 
 ## More
 
-- [Design notes](docs/design-notes.md): the main decisions and their costs
-- [Contributing](CONTRIBUTING.md): how to add a rule
+- [Design notes](https://github.com/husseinbbassam/einvoice-validator-dotnet/blob/main/docs/design-notes.md): the main decisions and their costs
+- [Contributing](https://github.com/husseinbbassam/einvoice-validator-dotnet/blob/main/CONTRIBUTING.md): how to add a rule
 
 ## Licence
 
-[MIT](LICENSE). The official artefacts are licensed under the EUPL 1.2 and are not part of this repository. This project is not affiliated with CEN or the European Commission.
+[MIT](https://github.com/husseinbbassam/einvoice-validator-dotnet/blob/main/LICENSE). Everything here is free to use, with no paid services, accounts or API keys. The official artefacts are licensed under the EUPL 1.2 and are not part of this repository. This project is not affiliated with CEN or the European Commission.

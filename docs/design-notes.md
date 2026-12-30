@@ -96,6 +96,8 @@ The JSON has a `schemaVersion`, so that scripts can detect a future change. Argu
 - **Code lists:** the values in `CodeLists.cs` (such as EUR or 380) were taken from the official file. They come from ISO and UN lists. The project treats individual code values as facts, not as protected text. This is a judgement by the author, not legal advice.
 - **Samples and test invoices:** written for this project with fictional data.
 
+- **Packages:** the library and the CLI use none. Tests use xunit.v3 4.0.4 (Apache-2.0) with Microsoft's test platform (MIT), and the comparison tool uses XPath2 1.1.5 (MS-PL). All are free, and their own dependencies are MIT or Apache-2.0.
+
 ## 11. Target framework
 
 .NET 10 is the newest long-term support release. Supporting older versions would add work without a known user who needs it.

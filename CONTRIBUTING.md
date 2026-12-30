@@ -7,6 +7,8 @@ Bug reports, clearer explanations and new rules are welcome. Please never attach
 You need the .NET 10 SDK.
 
 ```sh
+git clone https://github.com/husseinbbassam/einvoice-validator-dotnet.git
+cd einvoice-validator-dotnet
 dotnet build
 dotnet test
 ```

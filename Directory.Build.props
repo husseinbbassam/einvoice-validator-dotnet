@@ -7,6 +7,9 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <Version>0.1.0</Version>
     <Authors>husseinbbassam</Authors>
+    <PackageProjectUrl>https://github.com/husseinbbassam/einvoice-validator-dotnet</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/husseinbbassam/einvoice-validator-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>einvoice;e-invoicing;en16931;ubl;invoice;credit-note;validation;vat</PackageTags>
