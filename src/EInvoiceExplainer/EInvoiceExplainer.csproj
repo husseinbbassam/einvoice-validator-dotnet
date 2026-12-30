@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>EInvoiceExplainer</PackageId>
+    <Description>Checks UBL 2.1 e-invoices against a documented subset of the EN 16931 business rules and explains each problem in plain language, with the numbers from your invoice and a fix hint. No dependencies.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" Visible="false" />
+    <InternalsVisibleTo Include="EInvoiceExplainer.Tests" />
+  </ItemGroup>
+
+</Project>

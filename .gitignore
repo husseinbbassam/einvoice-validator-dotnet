@@ -1,0 +1,9 @@
+bin/
+obj/
+artifacts/
+TestResults/
+.vs/
+.idea/
+*.user
+# Official EUPL-licensed artefacts are downloaded locally for comparison, never committed.
+/official/
